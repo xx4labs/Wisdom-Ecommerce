@@ -7,10 +7,11 @@ from django.contrib.auth.views import LoginView
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import get_object_or_404, redirect
+from django.http import HttpResponse
 from django.views.decorators.http import require_POST
 from django.utils.http import url_has_allowed_host_and_scheme
 
-from .models import Order, Product
+from .models import Order, Product, ProductPhoto
 from .payment_views import order_page
 from .presentation import cart_data, order_summary, product_data, storefront
 from .services import CheckoutError, place_order
@@ -32,6 +33,14 @@ def catalogue(request):
         products = products.filter(name__icontains=query)
     return storefront(request, "catalogue", {"products": [product_data(p) for p in products], "categories": categories,
                      "query": query, "category": category})
+
+
+def product_photo(request, pk):
+    photos = ProductPhoto.objects.all()
+    if not request.user.has_perm("store.view_product"):
+        photos = photos.filter(product__active=True)
+    photo = get_object_or_404(photos, pk=pk)
+    return HttpResponse(bytes(photo.content), content_type="image/webp", headers={"Cache-Control": "private, no-store"})
 
 
 def product_detail(request, slug):

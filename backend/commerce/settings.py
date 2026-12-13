@@ -21,7 +21,7 @@ CSRF_TRUSTED_ORIGINS = list(filter(None, os.environ.get("WISDOM_TRUSTED_ORIGINS"
 STOREFRONT_ORIGIN = os.environ.get("STOREFRONT_ORIGIN", "").rstrip("/")
 ROOT_URLCONF = "commerce.urls"
 INSTALLED_APPS = [
-    "django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes",
+    "commerce.admin_site.StoreAdminConfig", "django.contrib.auth", "django.contrib.contenttypes",
     "django.contrib.sessions", "django.contrib.messages", "django.contrib.staticfiles", "commerce.apps.CommerceConfig",
 ]
 MIDDLEWARE = [

@@ -152,7 +152,7 @@ function Storefront() {
       <nav aria-label="Store"><Link aria-current={page.page === "catalogue" ? "page" : undefined} to="/#catalogue">Shop</Link>
         <Link aria-current={page.page === "orders" ? "page" : undefined} to="/orders/">Orders</Link></nav>
       <div className="ml-auto flex items-center gap-1 max-[420px]:gap-0 [&_svg]:size-5">
-        {meta.user?.staff && <a aria-label="Staff admin" title="Staff admin" href="/admin/"><ArrowUpRight /></a>}
+        {meta.user?.staff && <a className="inline-flex items-center gap-1 rounded-md px-2 py-2 text-sm font-semibold text-primary hover:underline" href="/admin/">Manage products <ArrowUpRight aria-hidden="true" /></a>}
         {meta.user ? <Button size="icon" variant="ghost" title={"Sign out " + meta.user.name} aria-label="Sign out" disabled={busy}
           onClick={() => submit("/logout/", {})}><LogOut /></Button> :
           <Button asChild size="icon" variant="ghost"><Link to="/login/" aria-label="Sign in" title="Sign in"><UserRound /></Link></Button>}

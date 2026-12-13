@@ -4,10 +4,13 @@ from django.http import JsonResponse
 from django.middleware.csrf import get_token
 from django.shortcuts import render
 from django.templatetags.static import static
+from django.urls import reverse
 from django.utils.cache import patch_cache_control, patch_vary_headers
 
 
 def image_url(product):
+    if product.image_key == "uploaded":
+        return reverse("product_photo", args=[product.pk])
     return static(f"{product.image_key}.webp") if product.image_key else None
 
 

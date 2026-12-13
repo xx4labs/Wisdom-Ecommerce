@@ -11,6 +11,7 @@ urlpatterns = [
     path("api/auth/refresh/", jwt_auth.refresh),
     path("api/auth/logout/", jwt_auth.sign_out),
     path("", views.catalogue, name="catalogue"),
+    path("product-photos/<int:pk>/", views.product_photo, name="product_photo"),
     path("products/<slug:slug>/", views.product_detail, name="product"),
     path("register/", views.register, name="register"),
     path("login/", views.StoreLogin.as_view(), name="login"),

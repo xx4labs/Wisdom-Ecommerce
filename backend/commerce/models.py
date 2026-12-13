@@ -29,6 +29,11 @@ class Product(models.Model):
         return self.name
 
 
+class ProductPhoto(models.Model):
+    product = models.OneToOneField(Product, on_delete=models.CASCADE, primary_key=True)
+    content = models.BinaryField()
+
+
 class Order(models.Model):
     class Status(models.TextChoices):
         PENDING = "pending", "Awaiting payment"

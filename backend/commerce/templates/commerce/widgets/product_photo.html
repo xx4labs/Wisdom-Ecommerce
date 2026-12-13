@@ -1,0 +1,10 @@
+<div class="photo-picker">
+  {% include "django/forms/widgets/input.html" %}
+  <div class="picker-copy" aria-hidden="true">
+    <span class="picker-icon">↑</span>
+    <strong>Select an image <span>or drag it here</span></strong>
+    <small id="photo-requirements">JPEG, PNG or WebP · Up to 4 MB and 16 megapixels</small>
+  </div>
+  <img id="photo-preview" alt="Product photo preview" width="112" height="84"{% if current_photo %} src="{{ current_photo }}"{% else %} hidden{% endif %}>
+</div>
+<small class="photo-status" aria-live="polite"></small>

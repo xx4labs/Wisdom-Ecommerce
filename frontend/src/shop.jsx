@@ -8,7 +8,7 @@ import { money, productUrl, useStore } from "./store";
 
 function AddButton({ product }) {
   const { mutateCart, busy } = useStore();
-  return <Button className="w-full" disabled={busy || !product.stock}
+  return <Button className="w-full transition-none hover:bg-[#0d3b28]" disabled={busy || !product.stock}
     onClick={() => mutateCart(product.id, "add", true)}>
     <ShoppingBag />{product.stock ? "Add to cart" : "Out of stock"}
   </Button>;

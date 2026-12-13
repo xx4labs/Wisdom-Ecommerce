@@ -2,9 +2,10 @@ import { cp, mkdir, writeFile } from "node:fs/promises";
 
 // Vercel serves the built assets. Django handles page data, session cookies,
 // account actions, and payment redirects behind the same browser origin.
-const backend = new URL(process.env.RENDER_BACKEND_ORIGIN);
-if (backend.protocol !== "https:" || backend.href !== backend.origin + "/") {
-  throw new Error("Set RENDER_BACKEND_ORIGIN to the HTTPS origin of the Render service.");
+const origin = process.env.RENDER_BACKEND_ORIGIN?.trim();
+const backend = origin && URL.canParse(origin) ? new URL(origin) : null;
+if (!backend || backend.protocol !== "https:" || backend.href !== backend.origin + "/") {
+  throw new Error("Set RENDER_BACKEND_ORIGIN in the Vercel project's Environment Variables to the public HTTPS origin of your Django service on Render, then redeploy.");
 }
 const output = ".vercel/output";
 await mkdir(output + "/static", { recursive: true });

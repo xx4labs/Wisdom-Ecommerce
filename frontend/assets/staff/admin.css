@@ -1,0 +1,96 @@
+:root, html[data-theme] {
+  --primary: #19543b;
+  --secondary: #124d35;
+  --header-bg: #123b29;
+  --header-color: #fff;
+  --header-branding-color: #fff;
+  --breadcrumbs-bg: #19543b;
+  --button-bg: #19543b;
+  --button-hover-bg: #103d29;
+  --default-button-bg: #124d35;
+  --default-button-hover-bg: #0d3927;
+  --font-family-primary: "Segoe UI", system-ui, sans-serif;
+}
+#header { padding-block: 16px; }
+#branding #site-name { font-weight: 700; letter-spacing: -.035em; }
+#content h1 { font-weight: 650; letter-spacing: -.035em; }
+.login #container { border-radius: 14px; overflow: hidden; }
+.login #container #header { padding: 25px 28px; }
+.login #content h1 { margin-bottom: 22px; font-size: 1.75rem; }
+.login #login-form input[type="submit"] { width: 100%; min-height: 44px; }
+.login #login-form .submit-row { padding: 16px 0 0; }
+.model-product .module h2 { text-transform: none; letter-spacing: normal; font-size: 1rem; }
+.model-product .module.aligned { border: 1px solid var(--hairline-color); border-radius: 8px; overflow: hidden; }
+#photo-preview { object-fit: contain; border-radius: 8px; background: #edf1ec; }
+.model-product .field-catalogue_price, .model-product .field-stock { font-variant-numeric: tabular-nums; }
+
+.model-product.change-form #content {
+  box-sizing: border-box;
+  max-width: 860px;
+  margin-inline: auto;
+  padding: clamp(18px, 4vw, 44px);
+  width: 100%;
+}
+.model-product.change-form #product_form {
+  border: 1px solid var(--hairline-color);
+  border-radius: 16px;
+  background: var(--body-bg);
+  box-shadow: 0 8px 32px rgb(18 59 41 / 7%);
+  padding: clamp(16px, 3vw, 32px);
+}
+.model-product #product_form fieldset.module {
+  border: 0;
+  border-bottom: 1px solid var(--hairline-color);
+  border-radius: 0;
+  margin: 0 0 22px;
+  padding: 0 0 12px;
+  overflow: visible;
+}
+.model-product #product_form fieldset h2 {
+  padding: 0 0 12px;
+  background: transparent;
+  color: var(--body-fg);
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+.model-product #product_form .form-row { border: 0; padding: 0 0 14px; }
+.model-product #product_form .fieldBox { float: none; margin: 0; min-width: 0; }
+.model-product #product_form .form-multiline { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.model-product #product_form :is(.flex-container:not(.form-multiline), .field-photo > div) { display: block; }
+.model-product #product_form :is(label:not(.vCheckboxLabel), .help) {
+  float: none; display: block; width: auto; margin: 0; padding: 0 0 5px;
+}
+.model-product #product_form .help { padding-top: 4px; }
+.model-product #product_form :is(input[type=text],input[type=number],textarea),
+.login #login-form :is(input[type=text],input[type=password]) {
+  box-sizing: border-box; width: 100%; min-height: 44px; padding: 10px 12px;
+  border: 1px solid var(--border-color); border-radius: 7px; background: var(--darkened-bg);
+}
+.model-product #product_form textarea { height: 96px; resize: vertical; }
+.model-product #product_form .field-photo label { position: absolute; clip-path: inset(50%); }
+.photo-picker {
+  position: relative; display: flex; justify-content: center; align-items: center;
+  flex-wrap: wrap; gap: 14px; min-height: 120px; padding: 15px;
+  border: 2px dotted var(--body-quiet-color); border-radius: 10px; text-align: center;
+}
+.photo-picker:is(:hover,:focus-within) { background: var(--darkened-bg); border-color: var(--link-fg); }
+.photo-picker:focus-within { outline: 2px solid var(--link-fg); outline-offset: 3px; }
+.photo-picker input[type=file] {
+  position: absolute; inset: 0; z-index: 1; box-sizing: border-box;
+  width: 100%; height: 100%; opacity: 0; cursor: pointer;
+}
+.picker-copy { display: grid; justify-items: center; gap: 6px; }
+.picker-copy strong { color: var(--link-fg); }
+.picker-copy strong span { color: var(--body-fg); font-weight: 400; }
+.picker-copy small, .photo-status, .sign-in-intro { color: var(--body-quiet-color); }
+.picker-icon { font-size: 24px; line-height: 1; }
+.photo-status { display: block; overflow-wrap: anywhere; margin-top: 6px; }
+.model-product #product_form .submit-row { background: transparent; border: 0; padding: 0; margin-bottom: 0; }
+.login #container { width: min(420px, calc(100% - 32px)); min-width: 0; box-shadow: 0 10px 40px rgb(18 59 41 / 9%); }
+.login #container .main #content { padding: clamp(20px, 4vw, 32px); }
+.login #container h1 { margin-bottom: 6px; }
+.login .sign-in-intro { margin: 0 0 18px; }
+.login #login-form input[type=submit] { border-radius: 7px; font-weight: 600; }
+@media (max-width: 640px) {
+  .model-product #product_form .form-multiline { grid-template-columns: 1fr; gap: 14px; }
+}
