@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+/.payment-work/
+/.ui-work/
+node_modules/
+frontend/assets/store.js
+frontend/assets/store.css
+frontend/assets/fonts/
+collected_static/
+frontend/.vercel/

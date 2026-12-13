@@ -1,0 +1,23 @@
+@import "@fontsource-variable/dm-sans/wght.css";
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+@source "./";
+@source "../base.html";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "DM Sans Variable", "Segoe UI", sans-serif;
+  --color-background: #fff;
+  --color-foreground: #18201d;
+  --color-primary: #124d35;
+  --color-primary-foreground: #fff;
+  --color-secondary: #eaf1ea;
+  --color-secondary-foreground: #173c2d;
+  --color-muted-foreground: #596860;
+  --color-accent: #edf3ed;
+  --color-accent-foreground: #123a29;
+  --color-border: #dce3dc;
+  --color-input: #c5cec7;
+  --color-ring: #24774d;
+  --color-destructive: #982e25;
+}

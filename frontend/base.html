@@ -1,0 +1,17 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#124d35">
+  <title>Wisdom Store</title>
+  <link rel="stylesheet" href="{% static 'store.css' %}">
+  <script type="module" src="{% static 'store.js' %}"></script>
+</head>
+<body class="m-0 bg-background font-sans text-foreground antialiased [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-ring [&_select]:rounded-md [&_select]:border [&_select]:border-input [&_select]:bg-white [&_select]:px-3 [&_textarea]:rounded-md [&_textarea]:border [&_textarea]:border-input [&_textarea]:px-3 [&_textarea]:py-2 motion-reduce:[&_*]:duration-0 motion-reduce:[&_*]:animate-none">
+  {{ initial_page|json_script:"store-page" }}
+  <div id="store-app" class="flex min-h-svh flex-col"></div>
+  <noscript>Enable JavaScript to use Wisdom Store.</noscript>
+</body>
+</html>
